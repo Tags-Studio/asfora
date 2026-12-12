@@ -242,3 +242,52 @@ export function drawHumanHybrid(who, o = {}) {
     g.restore();
   };
 }
+
+// ---------- Hybrid bird (same card contract as birdCard: 600x1000, feet y=883) ----------
+// Sphere body with flat fill + one soft highlight, heavy ink, huge googly eyes, tiny stick legs, mitten wings.
+export const hybridBirdCard = (col, belly, wing, o = {}) => (p) => {
+  const g = p.g, { pose = 'stand', expr = 'neutral', flip = 1, view = 'side', phase = 0 } = o;
+  const cx = 300, cy = 656, front = view === 'front';
+  g.save(); g.translate(cx, cy); g.scale(flip, 1); g.translate(-cx, -cy);
+  const flap = pose === 'fly' ? Math.sin(phase * 2.4) * 34 : 0;
+  const bw = 134, bt = cy - 140, bb = cy + 146;
+  const mitten = (x, y, rx, ry, rot) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); hStroke(g, wing, HOW - 1); };
+  if (!front && pose !== 'fly') { g.beginPath(); g.moveTo(cx - 100, cy + 50); g.lineTo(cx - 200, cy + 100); g.lineTo(cx - 176, cy + 128); g.lineTo(cx - 70, cy + 104); g.closePath(); hStroke(g, wing, HOW - 1); }
+  if (pose !== 'fly') for (const dx of [-34, 34]) {
+    hLimb(g, [[cx + dx, bb - 10], [cx + dx, cy + 214]], '#e89040', 6, 5.2);
+    for (const a of [-1, 1]) hLimb(g, [[cx + dx, cy + 216], [cx + dx + a * 20, cy + 222]], '#e89040', 5, 4.4);
+  }
+  g.beginPath(); g.ellipse(cx, (bt + bb) / 2, bw, (bb - bt) / 2, 0, 0, 7); hStroke(g, col);
+  g.save(); g.clip();
+  g.fillStyle = 'rgba(255,255,255,0.2)'; g.beginPath(); g.ellipse(cx - 46, cy - 84, 50, 30, -0.35, 0, 7); g.fill();
+  g.fillStyle = belly; g.beginPath(); g.ellipse(cx + (front ? 0 : 34), cy + 78, 86, 76, 0, 0, 7); g.fill();
+  g.restore();
+  g.beginPath(); g.ellipse(cx, (bt + bb) / 2, bw, (bb - bt) / 2, 0, 0, 7); g.strokeStyle = HOL; g.lineWidth = HOW; g.stroke();
+  for (const [ang, len] of [[-0.25, 44], [0.22, 34]]) {
+    g.save(); g.translate(cx + (front ? 0 : 18), bt + 6); g.rotate(ang);
+    g.beginPath(); g.moveTo(-8, 8); g.quadraticCurveTo(0, -len, 9, -len + 6); g.quadraticCurveTo(11, 0, 8, 8); g.closePath(); hStroke(g, wing, 6.5); g.restore();
+  }
+  if (pose === 'spread') for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(cx + sd * 40, cy - 20); g.bezierCurveTo(cx + sd * 140, cy - 170, cx + sd * 246, cy - 165, cx + sd * 238, cy - 58); g.bezierCurveTo(cx + sd * 212, cy - 10, cx + sd * 145, cy + 36, cx + sd * 66, cy + 52); g.closePath(); hStroke(g, wing, HOW - 1); }
+  else if (pose === 'fly') { g.beginPath(); g.moveTo(cx - 24, cy - 46); g.bezierCurveTo(cx - 110, cy - 210 - flap, cx - 216, cy - 260 - flap, cx - 188, cy - 170 - flap); g.bezierCurveTo(cx - 140, cy - 110 - flap * 0.5, cx - 72, cy - 58, cx + 44, cy - 72); g.closePath(); hStroke(g, wing, HOW - 1); }
+  else if (front) for (const sd of [-1, 1]) mitten(cx + sd * 112, cy + 40, 26, 62, sd * 0.2);
+  else mitten(cx - 56, cy + 30, 56, 78, 0.28);
+  const eye = (ex, ey) => {
+    if (expr === 'happy') { g.beginPath(); g.moveTo(ex - 26, ey + 8); g.quadraticCurveTo(ex, ey - 22, ex + 26, ey + 8); g.strokeStyle = HOL; g.lineWidth = 7.5; g.lineCap = 'round'; g.stroke(); return; }
+    g.beginPath(); g.ellipse(ex, ey, 31, 36, 0, 0, 7); hStroke(g, '#ffffff', 6.5);
+    g.save(); g.clip();
+    const py = expr === 'sad' ? ey + 12 : ey + 2, px = ex + (front ? 0 : 8);
+    g.fillStyle = HOL; g.beginPath(); g.arc(px, py, 17, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(px - 6, py - 8, 5.5, 0, 7); g.fill();
+    if (expr === 'sad') { g.fillStyle = col; g.fillRect(ex - 34, ey - 40, 68, 28); }
+    g.restore();
+    if (expr === 'sad') { g.beginPath(); g.moveTo(ex - 28, ey - 12); g.lineTo(ex + 28, ey - 6); g.strokeStyle = HOL; g.lineWidth = 6; g.stroke(); }
+  };
+  if (front) {
+    for (const s of [-1, 1]) { eye(cx + s * 50, cy - 50); g.fillStyle = 'rgba(242,140,128,0.5)'; g.beginPath(); g.ellipse(cx + s * 86, cy + 2, 20, 13, 0, 0, 7); g.fill(); }
+    g.beginPath(); g.ellipse(cx, cy - 4, 26, 22, 0, 0, 7); hStroke(g, '#f09c48', 6.5);
+  } else {
+    eye(cx + 58, cy - 54); g.fillStyle = 'rgba(242,140,128,0.5)'; g.beginPath(); g.ellipse(cx + 12, cy + 4, 22, 14, 0, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(cx + 120, cy - 40); g.quadraticCurveTo(cx + 168, cy - 30, cx + 184, cy - 8); g.quadraticCurveTo(cx + 150, cy + 14, cx + 116, cy + 6); g.closePath(); hStroke(g, '#f29e4a', 7.5);
+  }
+  g.restore();
+};

@@ -1,4 +1,4 @@
-import { drawHumanHybrid } from './hybrid-cast.js';
+import { drawHumanHybrid, hybridBirdCard } from './hybrid-cast.js';
 export { drawHumanHybrid };
 // Sparrow full film, kit look. Loop13: numeric precision pass (t168 <=13% bottom wood + 0% top void + unclipped 4 birds, t30 24.5% doorBird, t130 12.4% ground + unclipped Layan hand, t60 18.0% brick + unclipped tails). 30fps, 177s.
 export const FPS = 30, TOTAL = 5310, DECK = 0;
@@ -623,7 +623,7 @@ const BIRD = {
 };
 const bird = (kind, o, pos, s = 0.62, extra = {}) => ({
   key: 'bird' + kind + JSON.stringify({ ...o, phase: Math.round((o.phase || 0) * 4) / 4 }),
-  draw: birdCard(...BIRD[kind], o),
+  draw: (CAST_STYLE === 'rich' ? birdCard : hybridBirdCard)(...BIRD[kind], o),
   x: pos[0], y: pos[1], z: pos[2], s, ground: pos[1], ...extra,
 });
 const birdOn = (groundY, s) => groundY - 0.2025 * s;

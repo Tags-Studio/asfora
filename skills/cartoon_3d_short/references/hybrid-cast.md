@@ -59,3 +59,6 @@ Tiling world textures only (never news/photo/sign/plaque textures): (1) seamless
 ## Ceiling (state it before promising parity)
 
 Cast and composition now match the reference's drawing family. Still open: (1) reference backgrounds are baked painted gradients with fog and bloom — textured geometry stays 1.5-3x sharper; the next jump is painted backdrop plates per shot (or a painted post-pass), not more texture code; (2) reference characters are lit by painted rim light and have per-frame wobble — cards are static sprites with bob/blink only; (3) reference staging differs per beat (t=5 white corridor wide, t=30 bird extreme close-up, t=60 brick-box skyline) — that is a shot-list rematch, a separate pass from drawing.
+
+## Rule: world = three.js, everything that lives in it = stickman-style cards
+Only the environment (rooms, streets, sky, light) is real 3D. Characters, animals and birds are 2D "evolved stickman" cards: sphere/egg body, heavy ink outline (HOW 9.5), huge googly eyes, thin stick legs. `hybridBirdCard(col, belly, wing, opts)` in `hybrid-cast.js` is the bird of this layer (same contract/feet line as the rich `birdCard`; `?cast=rich` falls back). Props are the next candidates for the same treatment.

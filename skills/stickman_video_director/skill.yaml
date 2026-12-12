@@ -1,0 +1,5 @@
+name: "stickman_video_director"
+title: "Stickman Video Director"
+description: "Turn a topic, article or script into a finished stickman animated video for faceless YouTube/Shorts/TikTok across 20 styles: Model Engine A1-A10 (storyboard + video-model prompts, paid generation credits) or Code Engine B1-B10 (layered assets animated and rendered locally, 20-30s voiced sample gate first). Focus styles B2 Colorful Hand-Drawn (warm paper, fine ink, round-headed stickmen), B10 Slice of Life (no-narration action/caption timeline, Foley+music) and A4 Cozy Storytelling. Evolved-stickman cast grammar: big round head, stick limbs, minimal face, flat clothes with one identity marker — hybrid-proven 2026-12-11 over the cartoon_3d_short sparrow world. From kaomei/stickman-video-director (MIT), learned read-only, repo code not run."
+category: "Media"
+include_in_prompt: true

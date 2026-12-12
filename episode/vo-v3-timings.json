@@ -1,0 +1,358 @@
+{
+ "total": 176.96,
+ "target": 174.6,
+ "lines": [
+  {
+   "line": 1,
+   "start": 0,
+   "end": 4.5,
+   "duration": 4.5,
+   "slot": 4.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 2,
+   "start": 4.5,
+   "end": 8.0,
+   "duration": 3.5,
+   "slot": 3.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 3,
+   "start": 8.0,
+   "end": 11.5,
+   "duration": 3.5,
+   "slot": 3.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 4,
+   "start": 11.5,
+   "end": 16.4,
+   "duration": 4.9,
+   "slot": 4.9,
+   "deviation": 0.0
+  },
+  {
+   "line": 5,
+   "start": 16.4,
+   "end": 19.9,
+   "duration": 3.5,
+   "slot": 3.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 6,
+   "start": 19.9,
+   "end": 23.9,
+   "duration": 4.0,
+   "slot": 4.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 7,
+   "start": 23.9,
+   "end": 27.9,
+   "duration": 4.0,
+   "slot": 4.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 8,
+   "start": 27.9,
+   "end": 30.9,
+   "duration": 3.0,
+   "slot": 3.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 9,
+   "start": 30.9,
+   "end": 33.43,
+   "duration": 2.53,
+   "slot": 2.4,
+   "deviation": 0.13
+  },
+  {
+   "line": 10,
+   "start": 33.43,
+   "end": 37.83,
+   "duration": 4.4,
+   "slot": 4.4,
+   "deviation": 0.0
+  },
+  {
+   "line": 11,
+   "start": 37.83,
+   "end": 42.66,
+   "duration": 4.83,
+   "slot": 4.5,
+   "deviation": 0.33
+  },
+  {
+   "line": 12,
+   "start": 42.66,
+   "end": 46.16,
+   "duration": 3.5,
+   "slot": 3.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 13,
+   "start": 46.16,
+   "end": 50.72,
+   "duration": 4.56,
+   "slot": 4.5,
+   "deviation": 0.06
+  },
+  {
+   "line": 14,
+   "start": 50.72,
+   "end": 54.72,
+   "duration": 4.0,
+   "slot": 4.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 15,
+   "start": 54.72,
+   "end": 59.92,
+   "duration": 5.2,
+   "slot": 5.2,
+   "deviation": 0.0
+  },
+  {
+   "line": 16,
+   "start": 59.92,
+   "end": 62.92,
+   "duration": 3.0,
+   "slot": 3.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 17,
+   "start": 62.92,
+   "end": 66.42,
+   "duration": 3.5,
+   "slot": 3.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 18,
+   "start": 66.42,
+   "end": 70.42,
+   "duration": 4.0,
+   "slot": 4.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 19,
+   "start": 70.42,
+   "end": 72.82,
+   "duration": 2.4,
+   "slot": 2.4,
+   "deviation": 0.0
+  },
+  {
+   "line": 20,
+   "start": 72.82,
+   "end": 76.38,
+   "duration": 3.56,
+   "slot": 3.0,
+   "deviation": 0.56
+  },
+  {
+   "line": 21,
+   "start": 76.38,
+   "end": 79.38,
+   "duration": 3.0,
+   "slot": 3.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 22,
+   "start": 79.38,
+   "end": 83.81,
+   "duration": 4.43,
+   "slot": 4.4,
+   "deviation": 0.03
+  },
+  {
+   "line": 23,
+   "start": 83.81,
+   "end": 88.81,
+   "duration": 5.0,
+   "slot": 5.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 24,
+   "start": 88.81,
+   "end": 93.96,
+   "duration": 5.15,
+   "slot": 5.0,
+   "deviation": 0.15
+  },
+  {
+   "line": 25,
+   "start": 93.96,
+   "end": 98.16,
+   "duration": 4.2,
+   "slot": 4.0,
+   "deviation": 0.2
+  },
+  {
+   "line": 26,
+   "start": 98.16,
+   "end": 102.66,
+   "duration": 4.5,
+   "slot": 4.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 27,
+   "start": 102.66,
+   "end": 106.66,
+   "duration": 4.0,
+   "slot": 4.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 28,
+   "start": 106.66,
+   "end": 111.56,
+   "duration": 4.9,
+   "slot": 4.9,
+   "deviation": 0.0
+  },
+  {
+   "line": 29,
+   "start": 111.56,
+   "end": 116.06,
+   "duration": 4.5,
+   "slot": 4.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 30,
+   "start": 116.06,
+   "end": 120.96,
+   "duration": 4.9,
+   "slot": 4.9,
+   "deviation": 0.0
+  },
+  {
+   "line": 31,
+   "start": 120.96,
+   "end": 124.96,
+   "duration": 4.0,
+   "slot": 4.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 32,
+   "start": 124.96,
+   "end": 127.36,
+   "duration": 2.4,
+   "slot": 2.4,
+   "deviation": 0.0
+  },
+  {
+   "line": 33,
+   "start": 127.36,
+   "end": 131.96,
+   "duration": 4.6,
+   "slot": 4.6,
+   "deviation": 0.0
+  },
+  {
+   "line": 34,
+   "start": 131.96,
+   "end": 135.88,
+   "duration": 3.92,
+   "slot": 3.4,
+   "deviation": 0.52
+  },
+  {
+   "line": 35,
+   "start": 135.88,
+   "end": 138.88,
+   "duration": 3.0,
+   "slot": 3.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 36,
+   "start": 138.88,
+   "end": 141.35,
+   "duration": 2.47,
+   "slot": 2.4,
+   "deviation": 0.07
+  },
+  {
+   "line": 37,
+   "start": 141.35,
+   "end": 146.35,
+   "duration": 5.0,
+   "slot": 5.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 38,
+   "start": 146.35,
+   "end": 151.35,
+   "duration": 5.0,
+   "slot": 5.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 39,
+   "start": 151.35,
+   "end": 155.85,
+   "duration": 4.5,
+   "slot": 4.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 40,
+   "start": 155.85,
+   "end": 159.35,
+   "duration": 3.5,
+   "slot": 3.5,
+   "deviation": 0.0
+  },
+  {
+   "line": 41,
+   "start": 159.35,
+   "end": 163.35,
+   "duration": 4.0,
+   "slot": 4.0,
+   "deviation": 0.0
+  },
+  {
+   "line": 42,
+   "start": 163.35,
+   "end": 168.45,
+   "duration": 5.1,
+   "slot": 4.9,
+   "deviation": 0.2
+  },
+  {
+   "line": 43,
+   "start": 168.45,
+   "end": 173.06,
+   "duration": 4.61,
+   "slot": 4.5,
+   "deviation": 0.11
+  },
+  {
+   "line": 44,
+   "start": 173.06,
+   "end": 176.96,
+   "duration": 3.9,
+   "slot": 3.9,
+   "deviation": 0.0
+  }
+ ]
+}

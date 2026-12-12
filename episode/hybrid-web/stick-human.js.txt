@@ -1,0 +1,170 @@
+// HYBRID TEST: evolved-stickman cast (competitor-style) over loop13 world.
+// Round head, stick limbs, minimal face, flat clothes. Same who/opts contract.
+function stickLine(g, pts, col, w) {
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.strokeStyle = PLUM; g.lineWidth = w + 7; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+  g.strokeStyle = col; g.lineWidth = w; g.stroke();
+}
+function stickArm(g, side, pose, sx, sy, sleeve, skin, wv = 0) {
+  let el, hd;
+  switch (pose) {
+    case 'wave': case 'raised': el = [sx + side * 44, sy - 52]; hd = [sx + side * (72 + Math.sin(wv) * 14), sy - 138 - Math.cos(wv) * 8]; break;
+    case 'up': el = [sx + side * 42, sy - 48]; hd = [sx + side * 58, sy - 132]; break;
+    case 'point': el = [sx + side * 52, sy + 8]; hd = [sx + side * 118, sy - 8 + Math.sin(wv) * 6]; break;
+    case 'cheek': el = [sx + side * 54, sy + 48]; hd = [300 + side * 84, 348]; break;
+    case 'belly': el = [sx + side * 46, sy + 78]; hd = [300 + side * 28, sy + 148]; break;
+    case 'cross': el = [sx + side * 42, sy + 76]; hd = [300 - side * 38, sy + 104]; break;
+    default: el = [sx + side * 26, sy + 96]; hd = [sx + side * 32, sy + 188];
+  }
+  stickLine(g, [[sx, sy], el], sleeve, 15);
+  stickLine(g, [el, hd], skin, 11);
+  g.beginPath(); g.arc(hd[0], hd[1], 13, 0, 7); fillStroke(g, skin, 4.2);
+}
+function stickLegs(g, hipY, sole, pant, shoe, step = 0, spread = 34) {
+  for (const s of [-1, 1]) {
+    const lift = step ? Math.max(0, Math.sin(step * Math.PI * 2 + (s > 0 ? Math.PI : 0))) * 22 : 0;
+    const fx = 300 + s * spread, fy = sole - lift;
+    stickLine(g, [[300 + s * 22, hipY], [fx, fy - 12]], pant, 16);
+    g.beginPath(); g.ellipse(fx + s * 8, fy - 4, 30, 12, 0, 0, 7); fillStroke(g, shoe, 4.4);
+  }
+}
+function stickFace(g, cx, cy, expr, blink, look = 0, mouthY = null) {
+  const my = mouthY ?? (cy + 46);
+  g.strokeStyle = '#241418'; g.lineCap = 'round';
+  for (const s of [-1, 1]) {
+    const ex = cx + s * 34 + look * 5, ey = cy + 6;
+    if (expr === 'happy' || blink >= 1) {
+      g.beginPath(); g.moveTo(ex - 15, ey + 4); g.quadraticCurveTo(ex, ey - 12, ex + 15, ey + 4);
+      g.lineWidth = 5.4; g.stroke();
+    } else if (expr === 'shock') {
+      g.beginPath(); g.arc(ex, ey, 9, 0, 7); fillStroke(g, '#ffffff', 3.6, '#241418');
+      g.fillStyle = '#241418'; g.beginPath(); g.arc(ex + look * 3, ey + 1, 4, 0, 7); g.fill();
+    } else {
+      g.fillStyle = '#241418'; g.beginPath(); g.ellipse(ex, ey, 5.5, expr === 'sad' ? 7 : 8.5, 0, 0, 7); g.fill();
+    }
+  }
+  g.beginPath();
+  if (expr === 'happy') { g.moveTo(cx - 17, my - 4); g.quadraticCurveTo(cx, my + 16, cx + 17, my - 4); }
+  else if (expr === 'smile') { g.moveTo(cx - 15, my - 2); g.quadraticCurveTo(cx, my + 12, cx + 15, my - 2); }
+  else if (expr === 'shock') { g.ellipse(cx, my + 4, 9, 13, 0, 0, 7); fillStroke(g, '#5a2224', 4); return; }
+  else if (expr === 'sad') { g.moveTo(cx - 13, my + 8); g.quadraticCurveTo(cx, my - 4, cx + 13, my + 8); }
+  else { g.moveTo(cx - 11, my + 2); g.quadraticCurveTo(cx, my + 8, cx + 11, my + 2); }
+  g.strokeStyle = '#4a2020'; g.lineWidth = 5; g.stroke();
+}
+function stickHead(g, cx, cy, r, skin) {
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); fillStroke(g, skin, 5);
+}
+export function drawHuman(who, o = {}) {
+  return (p) => {
+    p.ol = 5.5;
+    const g = p.g;
+    const expr = o.expr === 'smile' ? (o.happy ? 'happy' : 'smile') : (o.expr || 'neutral');
+    const bob = (o.bob || 0) * 260, cx = 300, sole = 968;
+    const skin = '#f6c9a4';
+    g.save(); g.translate(0, bob);
+
+    if (who === 'layan' || who === 'sister') {
+      const sis = who === 'sister', hair = '#3a2318';
+      // flat curly silhouette behind head/shoulders
+      g.fillStyle = hair; g.strokeStyle = PLUM; g.lineWidth = 5;
+      g.beginPath();
+      const bumps = 14;
+      for (let i = 0; i <= bumps; i++) {
+        const a = Math.PI * (0.95 - 1.9 * i / bumps);
+        const bx = cx + Math.cos(a) * 112, by = 292 - Math.sin(a) * 128 + (i % 2 ? 7 : -3);
+        if (i === 0) g.moveTo(bx, by); else g.quadraticCurveTo(bx + 16, by - 20, bx, by);
+      }
+      g.lineTo(cx + 104, 430); g.quadraticCurveTo(cx, 452, cx - 104, 430); g.closePath();
+      g.fill(); g.stroke();
+      stickLegs(g, 712, sole, sis ? '#8a6aa8' : '#e9b41f', '#f7f4ee', o.step || 0);
+      if (sis) {
+        g.beginPath(); g.moveTo(238, 408); g.lineTo(362, 408); g.lineTo(372, 640); g.lineTo(228, 640); g.closePath();
+        fillStroke(g, '#fff0c2', 5);
+        g.save(); g.clip(); g.fillStyle = '#ee7f9b';
+        for (let i = 0; i < 5; i++) g.fillRect(220, 446 + i * 42, 160, 20);
+        g.restore();
+        g.beginPath(); g.moveTo(232, 640); g.lineTo(368, 640); g.lineTo(398, 756); g.lineTo(202, 756); g.closePath();
+        fillStroke(g, '#8a6aa8', 5);
+      } else {
+        g.beginPath(); g.moveTo(240, 408); g.lineTo(360, 408); g.lineTo(366, 548); g.lineTo(234, 548); g.closePath();
+        fillStroke(g, '#faf6ee', 5);
+        g.beginPath(); g.moveTo(238, 532); g.lineTo(362, 532); g.lineTo(368, 718); g.lineTo(232, 718); g.closePath();
+        fillStroke(g, '#eeb81f', 5);
+        for (const bx of [254, 322]) { g.beginPath(); g.roundRect(bx, 402, 24, 140, 6); fillStroke(g, '#eeb81f', 4.6); }
+        g.beginPath(); g.roundRect(264, 586, 72, 70, 8); fillStroke(g, '#f4c848', 4.4);
+      }
+      stickArm(g, -1, o.L || 'hang', 244, 432, sis ? '#ee7f9b' : '#faf6ee', skin, o.wv);
+      stickArm(g, 1, o.R || 'hang', 356, 432, sis ? '#ee7f9b' : '#faf6ee', skin, o.wv);
+      stickHead(g, cx, 286, 94, skin);
+      // fringe scallops + headband
+      g.fillStyle = hair; g.beginPath(); g.ellipse(cx, 214, 92, 40, 0, Math.PI, 0); g.closePath(); g.fill();
+      g.strokeStyle = PLUM; g.lineWidth = 4.6; g.beginPath();
+      for (let i = 0; i < 5; i++) g.arc(cx - 64 + i * 32, 222, 17, Math.PI, 0, true);
+      g.stroke();
+      g.beginPath(); g.ellipse(cx, 232, 96, 62, 0, Math.PI * 1.12, Math.PI * 1.88);
+      g.strokeStyle = PLUM; g.lineWidth = 19; g.lineCap = 'round'; g.stroke();
+      g.strokeStyle = sis ? '#f2829e' : '#f8f5ef'; g.lineWidth = 11; g.stroke();
+      if (sis) {
+        g.save(); g.translate(cx - 66, 186); g.rotate(-0.3);
+        g.beginPath(); g.ellipse(-14, 0, 15, 9, -0.2, 0, 7); g.ellipse(14, 0, 15, 9, 0.2, 0, 7); fillStroke(g, '#f2829e', 4);
+        g.beginPath(); g.arc(0, 0, 6.5, 0, 7); fillStroke(g, '#ffadc2', 3.6); g.restore();
+      }
+      stickFace(g, cx, 286, expr, o.blink || 0, o.look || 0);
+    }
+    else if (who === 'mother') {
+      stickLegs(g, 884, sole, '#2a3f7d', '#3d3331', 0, 30);
+      g.beginPath(); g.moveTo(244, 420); g.lineTo(356, 420); g.lineTo(392, 896); g.lineTo(208, 896); g.closePath();
+      fillStroke(g, '#2a3f7d', 5.2);
+      g.fillStyle = 'rgba(247,244,235,0.9)';
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 4; c++) { g.beginPath(); g.arc(238 + c * 42 + (r % 2) * 18, 510 + r * 54, 6, 0, 7); g.fill(); }
+      g.beginPath(); g.roundRect(232, 566, 136, 26, 8); fillStroke(g, '#ebbf52', 4.6);
+      stickArm(g, -1, o.L || 'belly', 250, 448, '#2a3f7d', skin, o.wv);
+      stickArm(g, 1, o.R || 'belly', 350, 448, '#2a3f7d', skin, o.wv);
+      // flat hijab drape
+      g.beginPath();
+      g.moveTo(cx, 168); g.bezierCurveTo(380, 168, 404, 250, 398, 360);
+      g.bezierCurveTo(400, 440, 404, 500, 392, 540); g.quadraticCurveTo(cx, 566, 208, 540);
+      g.bezierCurveTo(196, 500, 200, 440, 202, 360); g.bezierCurveTo(196, 250, 220, 168, cx, 168);
+      g.closePath(); fillStroke(g, '#5b478e', 5.2);
+      stickHead(g, cx, 292, 82, skin);
+      g.beginPath(); g.ellipse(cx, 276, 84, 72, 0, Math.PI * 1.14, Math.PI * 1.86);
+      g.strokeStyle = PLUM; g.lineWidth = 10; g.lineCap = 'round'; g.stroke();
+      g.strokeStyle = '#f3eee4'; g.lineWidth = 5.5; g.stroke();
+      stickFace(g, cx, 292, expr, o.blink || 0, o.look || 0);
+    }
+    else if (who === 'father') {
+      const elderly = !!o.elderly;
+      stickLegs(g, 712, sole, elderly ? '#ddd3c3' : '#f2efe6', elderly ? '#5e4838' : '#f5f3ef');
+      if (elderly) {
+        g.beginPath(); g.moveTo(240, 408); g.lineTo(360, 408); g.lineTo(370, 716); g.lineTo(230, 716); g.closePath();
+        fillStroke(g, '#2f7d32', 5.2);
+        g.beginPath(); g.moveTo(272, 406); g.lineTo(328, 406); g.lineTo(300, 468); g.closePath(); fillStroke(g, '#f8f6f0', 4.4);
+        g.beginPath(); g.moveTo(300, 468); g.lineTo(300, 714); g.strokeStyle = 'rgba(20,58,22,0.5)'; g.lineWidth = 4; g.stroke();
+        for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(300, 502 + i * 52, 5.5, 0, 7); fillStroke(g, '#d8cfb8', 2.8); }
+      } else {
+        g.beginPath(); g.moveTo(240, 408); g.lineTo(360, 408); g.lineTo(378, 826); g.lineTo(222, 826); g.closePath();
+        fillStroke(g, '#faf8f2', 5.2);
+        g.beginPath(); g.roundRect(286, 414, 28, 150, 6); fillStroke(g, '#ebe5d5', 4);
+      }
+      stickArm(g, -1, o.L || 'hang', 246, 436, elderly ? '#2f7d32' : '#faf8f2', skin, o.wv);
+      stickArm(g, 1, o.R || 'hang', 354, 436, elderly ? '#2f7d32' : '#faf8f2', skin, o.wv);
+      stickHead(g, cx, 288, 90, skin);
+      if (elderly) {
+        g.beginPath(); g.ellipse(cx, 252, 92, 58, 0, Math.PI, 0); g.closePath(); fillStroke(g, '#b9bec7', 5);
+        for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 86, 292, 13, 26, 0, 0, 7); fillStroke(g, '#b9bec7', 4.2); }
+        stickFace(g, cx, 288, expr, o.blink || 0, o.look || 0, 352);
+        g.beginPath(); g.ellipse(cx, 336, 34, 11, 0, 0, 7); fillStroke(g, '#aeb3bc', 4);
+      } else {
+        g.beginPath(); g.ellipse(cx, 250, 92, 56, 0, Math.PI, 0); g.closePath(); fillStroke(g, '#38241b', 5);
+        g.beginPath();
+        g.moveTo(cx - 84, 292); g.bezierCurveTo(cx - 80, 368, cx - 40, 392, cx, 392);
+        g.bezierCurveTo(cx + 40, 392, cx + 80, 368, cx + 84, 292); g.lineTo(cx + 68, 296);
+        g.quadraticCurveTo(cx + 60, 350, cx, 356); g.quadraticCurveTo(cx - 60, 350, cx - 68, 296);
+        g.closePath(); fillStroke(g, '#38241b', 4.2);
+        stickFace(g, cx, 288, expr, o.blink || 0, o.look || 0, 340);
+      }
+    }
+    g.restore();
+  };
+}

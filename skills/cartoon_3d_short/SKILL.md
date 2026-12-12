@@ -62,6 +62,16 @@
 
 - Render finals native 1080x1920/30 on Kaggle (never a 720 step-2 upscale presented as final; verify new dataset versions by fresh download, kernel-metadata id matching the assigned slug), encode frame sequences with no step gaps (a plain `f%04d` pattern over step-2 frames silently yields a single-frame film — verify duration/frame count), licensed real sound where the user's rule applies, stereo 44.1/48 kHz ≈ −14 LUFS, captions per the user's per-episode call, `-movflags +faststart`, ffprobe/full-decode/loudness verification, immediate pull to Google Drive anyone-with-the-link (reader). Pass the baseline reference's pre-render acceptance checklist before pushing.
 
+## Choose the cast layer: hybrid (default) or rich
+
+- Read the reference's *drawing family* before choosing: if its characters are evolved stickmen — big wide round head, plump egg torso, thin stick limbs, heavy ink, flat clothes, curly hair as a true-volume mass — use the **hybrid cast** (`drawHumanHybrid`, URL switch `?cast=hybrid`, default since loop14); if they are polished-cartoon with volumetric faces use the rich cast (`?cast=rich`). The hybrid layer is the merge of this skill with [Stickman Video Director](../stickman_video_director/SKILL.md): stickman characters over the painted 3D world, which is how the proven competitor video is built.
+
+- Draw hybrid characters to measured proportions, not by eye: face ellipse width/height ≈ 1.3-1.45, hair mass ≈ 55% of figure height wide, egg torso ≈ 26% wide × 28% tall, legs ≈ 29% tall and ≈ 3% wide, head outline ≈ 1% of figure height, curls small (radius ≈ 0.18 head width, three overlapping rings) — the full table, drawing rules, group-shot rules and gates are in [references/hybrid-cast.md](references/hybrid-cast.md).
+
+- Keep the swap free: same `drawHuman(who, opts)` contract, same 600x1000 card with soles at y=968, so hero fill, cameras, timings, captions and audio do not change; verify with `scripts/still-set.sh` + `scripts/measure-hero.py` (rendered bbox from a humans-hidden diff) before and after.
+
+- Soften tiling world textures with `paint.js: soften` through `texM` (blur + low-frequency wash + per-surface tile phase), never on signs, newspaper or photos; measure with `scripts/bg-softness.py` and name the remaining gap to the reference honestly.
+
 ## Run the look-match loop
 
 - Measure the reference before touching the look: one analysis agent per topic (motion, depth, textures, characters, lighting, outlines, grade), each writing numbers, not adjectives, to `references/reports/<topic>.md` from a shared context brief, and treat those reports as the source of truth for every later agent; the seven bridge reports' key figures are distilled in [references/measured-reports.md](references/measured-reports.md).

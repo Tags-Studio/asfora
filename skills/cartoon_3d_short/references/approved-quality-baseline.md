@@ -38,6 +38,9 @@ script and shot list are episode-specific and do NOT transfer.
   drawing, background painting, color/light, beat staging, or acting/motion —
   in that ranked order of difficulty observed.
 
+> Addendum 2026-12-12 (loop14): when the reference's characters are evolved stickmen, the rich cast below is NOT the target — use the hybrid cast
+> (references/hybrid-cast.md). The composition, void, colour, camera and delivery gates in this file apply unchanged to both casts.
+
 ## Rich cast drawing (the loop-8 jump)
 
 The single biggest quality jump came from redrawing the cast, not from

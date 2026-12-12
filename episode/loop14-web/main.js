@@ -3,7 +3,7 @@ import * as T from './toon.js';
 import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
 
-const W = +(new URLSearchParams(location.search).get('w')||1080), H = Math.round(W*16/9);
+const W = +(new URLSearchParams(location.search).get('w')||1080), H = Math.round(W*16/9/2)*2;   // even height (480 -> 854): h264/yuv420p cannot encode odd heights; 1080 -> 1920 unchanged
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);

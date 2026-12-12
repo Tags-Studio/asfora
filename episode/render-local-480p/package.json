@@ -1,0 +1,7 @@
+{
+  "name": "sparrow-local-render",
+  "private": true,
+  "type": "module",
+  "description": "Local Windows render of the sparrow episode (RENDER.bat). Only dependency: playwright-core (Chromium is installed by RENDER.bat).",
+  "dependencies": { "playwright-core": "^1.66.0" }
+}

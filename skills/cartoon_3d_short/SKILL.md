@@ -1,5 +1,20 @@
 # Cartoon 3D Short
 
+## Map of this skill (start here)
+
+| I want to… | go to |
+|---|---|
+| understand what the upstream system is and what it can do | `Know what this system is` |
+| build a new episode like the approved sparrow one | `Start at the approved quality baseline` → `references/approved-quality-baseline.md` |
+| match a stickman-family reference (big round heads, egg bodies, thin legs) | `Choose the cast layer` → `references/hybrid-cast.md` + `templates/hybrid-cast.js` |
+| keep the upstream locked look (light/ink/lens/camera values) | `Hold the locked look` → `references/look-values.md` |
+| run the multi-agent / external-model look-match loop | `Run the look-match loop` |
+| QA stills and final renders | `Check the final render` + `scripts/` (hero bbox, background softness) |
+| avoid known failures | `Know the traps` |
+
+Files: `references/` (baseline, hybrid-cast spec, look values, measured reports) · `templates/` (hybrid cast kit, cast compare page) · `scripts/` (still-set.sh, measure-hero.py, bg-softness.py, cards-bbox.mjs, moments.sparrow.json). Reference episode code: `episode/loop14-web/` (hybrid) and `episode/loop13-web/` (rich).
+
+
 ## Know what this system is
 
 - Treat mromidev/claude-animated-shorts (MIT, created 2026-11-01, 2 commits, ~1.3k stars in its first three days) as a complete production system for one format: a 55-70 s vertical story short, 2D flat cartoon characters acting inside a colourful painted 3D world, rendered with three.js inside Remotion on a local machine, with no AI video generator, no AI images and no stock assets.
@@ -22,7 +37,7 @@
 
 - Build the world from the template files without redesigning the look: `lights.ts` holds the day/golden `LIGHTS` presets and `LOOK` sky/river/cloud palettes with the sun camera-relative and frozen per shot; `shade.ts` holds two-tone shading and `untone()`; `build.ts` builds the town from recoloured Kenney CC0 kit props with sight-line culling of anything blocking a camera; `paint.ts` paints HD Canvas2D textures with the seams painted in as dark tints; `world.ts` runs the sky shader, fog equal to the horizon colour, the river and per-frame posing.
 
-- Build the characters from `toon.ts` (a Canvas2D `Pen` drawing API on a 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, a 14-expression face library), `cast.ts` (camera-facing billboards, crowds, effect cards, blinks, walk cycles, all billboards on the `NOINK` layer so the world ink pass never outlines them) and `cardshade.ts` (cards lit by the scene light, never emissive, so characters sit in the scene instead of pasted on it).
+- (Upstream template; for stickman-family references use the hybrid cast kit `templates/hybrid-cast.js` instead of the bean-head defaults below.) Build the characters from `toon.ts` (a Canvas2D `Pen` drawing API on a 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, a 14-expression face library), `cast.ts` (camera-facing billboards, crowds, effect cards, blinks, walk cycles, all billboards on the `NOINK` layer so the world ink pass never outlines them) and `cardshade.ts` (cards lit by the scene light, never emissive, so characters sit in the scene instead of pasted on it).
 
 - Keep the post chain in `Bridge.tsx` in its locked order — ink, then lens pre-pass, then lens main pass, then bloom, then NEUTRAL tone mapping, then grade, with MSAA 4 — and scale every pixel parameter with output height / 1920, because ink merged into the same effect pass as depth of field gets overwritten and the ink must stay its own pass before the blur.
 

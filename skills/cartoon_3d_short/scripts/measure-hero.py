@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Rendered hero bbox per still: |full - nohuman| > 60 (summed RGB) is the human mask (shadows included only if they differ by >60).
-usage: measure-hero.py <tag> [<tag>...]   reads r/<tag>/fNNNN.jpg and r/<tag>_nh/fNNNN.jpg   (frames+names below = the sparrow episode's six reference moments)
+usage: measure-hero.py [--moments moments.json] <tag> [<tag>...]   reads r/<tag>/fNNNN.jpg and r/<tag>_nh/fNNNN.jpg (default moments = moments.sparrow.json)
 Gate: hero 55-85% of frame height, group 44-50%, margins >= ~1.5% of width (16 px at 1080) on every side that should not crop."""
-import sys, json, numpy as np
+import sys, os, json, numpy as np
 from PIL import Image
-FR = {150: 't5', 900: 't30', 1800: 't60', 3120: 't104', 3900: 't130', 5040: 't168'}
-for tag in sys.argv[1:]:
+args = sys.argv[1:]; mom = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'moments.sparrow.json')
+if args[:1] == ['--moments']: mom, args = args[1], args[2:]
+FR = {v: k for k, v in json.load(open(mom))['frames'].items()}
+for tag in args:
     res = {}
     for f, n in FR.items():
         a = np.asarray(Image.open(f'r/{tag}/f{f:04d}.jpg').convert('RGB')).astype(float)

@@ -1,0 +1,5 @@
+{
+  "_doc": "Reference moments of an episode: name -> frame (sec*30). hero = frames to measure humans in. crops = background-only band as [top,bottom] fractions of frame height for bg-softness.py. Copy and edit for a new episode.",
+  "frames": {"t5": 150, "t30": 900, "t60": 1800, "t104": 3120, "t130": 3900, "t168": 5040},
+  "crops": {"t5": [0.84, 0.99], "t30": [0.68, 0.98], "t60": [0.86, 0.99], "t104": [0.90, 0.99]}
+}

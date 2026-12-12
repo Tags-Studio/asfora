@@ -10,7 +10,8 @@ Reference for all numbers: competitor video, stills at t = 5, 30, 60, 104, 130, 
 ## Changed files
 | file | change |
 |---|---|
-| `story.js` | `drawHuman` is now a switch: `hybrid` (new `drawHumanHybrid`, ~230 lines, section `HYBRID CAST`) or `rich` (`drawHumanRich`, loop13 code, exported). `?cast=rich` restores loop13. Staging: lionDoor elder x −119.78→−119.85; family shot (`memory`) positions/z/scale restaged (4 lines) so wider heads stay uncropped and every face visible; Layan waves with the outer arm; `hs:0.55` smaller hair for the two girls in the group only. |
+| `hybrid-cast.js` (new) | the hybrid cast kit + `drawHumanHybrid`, extracted from `story.js` (render verified pixel-identical, max diff 0 on the six moments); copy in `skills/cartoon_3d_short/templates/`. |
+| `story.js` | imports/re-exports `drawHumanHybrid`; `drawHuman` is now a switch: `hybrid` (`drawHumanHybrid` from `hybrid-cast.js`) or `rich` (`drawHumanRich`, loop13 code, exported). `?cast=rich` restores loop13. Staging: lionDoor elder x −119.78→−119.85; family shot (`memory`) positions/z/scale restaged (4 lines) so wider heads stay uncropped and every face visible; Layan waves with the outer arm; `hs:0.55` smaller hair for the two girls in the group only. |
 | `paint.js` | + `soften()` (seamless blur + low-frequency wash + dabs). |
 | `main.js` | `texM` applies `soften` + per-surface tile offset (`?soft=0` disables); `?nohum=1` hides humans (QA only). |
 | `cards14.html` | cast compare sheet rich vs hybrid + alpha bbox. |

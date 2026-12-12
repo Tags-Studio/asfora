@@ -11,7 +11,7 @@ Provenance: loop14, 2026-12-12. The competitor video (a Saudi Arabic sparrow sho
 | `hybrid` (default since loop14) | `?cast=hybrid` | the reference is a stickman-family video (round big head, egg torso, thin sticks, heavy ink). **Default.** |
 | `rich` | `?cast=rich` | the reference is polished-cartoon (volumetric faces, stitched clothes). Kept as `drawHumanRich` (exported). |
 
-`CAST_STYLE` is read once at import in `story.js`; staging, cameras, timings, `R()` cache keys are cast-agnostic, so switching costs nothing.
+`CAST_STYLE` is read once at import in `story.js` (3-line wiring in `templates/README.md`); staging, cameras, timings, `R()` cache keys are cast-agnostic, so switching costs nothing.
 
 ## Measured target (reference still t=104, 720x1280; figure top→sole = 912 px)
 
@@ -25,7 +25,7 @@ Provenance: loop14, 2026-12-12. The competitor video (a Saudi Arabic sparrow sho
 
 Honest note on "shorter legs": measured, the reference legs are *not* shorter than the rich cast's (29.6% vs 31%); the visible gap was torso size and leg *thickness*. The hybrid shrinks the torso to an egg and thins the legs to 1.6% of height; leg length is matched, not cut.
 
-## Drawing rules (all in `story.js`, section `HYBRID CAST`)
+## Drawing rules (code: `templates/hybrid-cast.js` = `episode/loop14-web/hybrid-cast.js`, byte-identical; wiring in `templates/README.md`)
 
 - Design canvas unchanged: 600x1000, soles y=968, head top ≈ y 70-100, so hero % of frame is unchanged by the swap.
 - Ink `#170d16`, body/head outline `HOW=9.5`, limb outline `6` each side (`hLimb`). Never go below 8 on head/torso.
@@ -45,7 +45,8 @@ Tiling world textures only (never news/photo/sign/plaque textures): (1) seamless
 - `still-set.sh <web> <tag> [W]` — renders the reference-moment stills normal and with `&nohum=1` (humans hidden).
 - `measure-hero.py <tag>...` — |full − nohuman| mask → rendered hero bbox %, top/bottom %, left/right gap px. Replaces eyeballing; code comments are not measurements.
 - `bg-softness.py <ref-dir> <tagA> <tagB>` — background gradient-energy comparison against the reference stills.
-- `cards-bbox.mjs <web-dir> out.jpg cards14.html` — cast compare sheet (rich row vs hybrid row) + alpha bbox of every card.
+- `cards-bbox.mjs <web-dir> out.jpg cards-compare.html` — cast compare sheet (rich row vs hybrid row) + alpha bbox of every card (`templates/cards-compare.html`).
+- `moments.sparrow.json` — the episode's reference frames and background crops; copy and edit it for a new episode (`--moments file.json`).
 
 ## Gates added for the hybrid cast
 

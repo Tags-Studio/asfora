@@ -38,7 +38,7 @@ const CAMS = {
   room:      { p0:[-60.15,1.8,4.95], p1:[-60.22,1.75,4.35], look:[-60.45,1.32,-0.8], fov:36 },
   roomCU:    { p0:[-60.35,1.8,4.15], p1:[-60.45,1.75,3.45], look:[-60.55,1.45,-0.55], fov:34 },
   doors:     { p0:[0.50,1.90,4.35], p1:[0.38,1.86,3.70], look:[-0.20,1.40,-2.2], fov:35 },
-  doorBird:  { p0:[-0.20,0.92,1.25], p1:[-0.15,0.90,1.05], look:[2.15,0.90,-4.50], fov:35 },
+  doorBird:  { p0:[-0.20,0.62,1.25], p1:[-0.15,0.60,1.05], look:[2.15,0.78,-4.50], fov:35 },
   search:    { p0:[121.6,3.3,8.6], p1:[120.9,3.15,7.4], look:[120.4,2.9,-2], fov:36 },
   winter:    { p0:[60.15,1.72,4.55], p1:[60.12,1.68,4.30], look:[60.15,2.30,-2.35], fov:33 },
   fly:       { p0:[240.2,4.5,7.2], p1:[239.95,4.35,6.2], look:[240.15,4.05,-2.5], fov:36 },
@@ -55,7 +55,7 @@ export const camAt = (f) => { const S=shotAt(f), K=CAMS[S.id], t=smooth(prog(f,S
   if (S.id==='fence') c.roll = Math.sin(f*0.12)*0.022;
   c.flash = (S.id==='roomCU' && f>S.b-14) ? clamp((f-(S.b-14))/14) : 0; return c; };
 export const dofAt = (f) => { const S=shotAt(f), C=camAt(f);
-  const eye={roomPre:[-60.5,1.6,-0.7],lionDoor:[-119.78,1.2,-0.35],room:[-60.5,1.6,-0.7],roomCU:[-60.55,1.6,-0.55],doors:[-0.25,1.6,-0.9],doorBird:[1.02,0.40,-2.35],search:[120.4,3.3,-1],winter:[60.2,1.58,-2.1],fly:[240.2,4.2,-2.4],fence:[120.46,1.2,0.72],house:[180.24,1.55,-1.2],memory:[240.16,1.2,1.15],houseBirds:[180.3,1.7,-0.8],news:[180.02,0.18,0.66],sunset:[240.5,3.45,-2.3]}[S.id];
+  const eye={roomPre:[-60.5,1.6,-0.7],lionDoor:[-119.78,1.2,-0.35],room:[-60.5,1.6,-0.7],roomCU:[-60.55,1.6,-0.55],doors:[-0.25,1.6,-0.9],doorBird:[1.02,0.62,-2.35],search:[120.4,3.3,-1],winter:[60.2,1.58,-2.1],fly:[240.2,4.2,-2.4],fence:[120.46,1.2,0.72],house:[180.24,1.55,-1.2],memory:[240.16,1.2,1.15],houseBirds:[180.3,1.7,-0.8],news:[180.02,0.18,0.66],sunset:[240.5,3.45,-2.3]}[S.id];
   const d=Math.hypot(C.pos[0]-eye[0],C.pos[1]-eye[1],C.pos[2]-eye[2]); return {focus:d, cinf:(S.id==='doors'||S.id==='lionDoor')?4.5:6}; };
 export const worldAt = (f) => ({});
 const blinkAt = (f, seed) => { const per = 38 + (seed * 17) % 31, ph = (f + seed * 13) % per; return ph < 2 ? 0.5 : ph < 4 ? 1 : 0; };
@@ -655,7 +655,7 @@ export const actorsAt = (f, T) => {
       break;
     case 'doorBird':
       // s=0.66 at dist=3.60m -> 24.5% of frame height with full legs & toes on pink carpet
-      out.push(bird('blue', { pose: 'stand', expr: ln >= 9 ? 'happy' : 'neutral', view: 'front', phase: f * 0.35 }, [1.02, birdOn(0, 0.66), -2.35], 0.66, { tint, ground: 0 }));
+      out.push(bird('blue', { pose: 'stand', expr: ln >= 9 ? 'happy' : 'neutral', view: 'front', phase: f * 0.35 }, [1.02, birdOn(0, 1.03), -2.35], 1.03, { tint, ground: 0 }));
       break;
     case 'search':
       out.push(bird('blue', { pose: 'fly', expr: 'sad', phase: f * 0.3 }, [118.8 + pr * 3.0, 3.3 + Math.sin(f * 0.2) * 0.12, 0.6 - pr * 2.2], 0.9, { tint, blob: false }));

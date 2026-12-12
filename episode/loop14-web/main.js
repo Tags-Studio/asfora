@@ -18,7 +18,7 @@ const rx = (a) => a * Math.PI / 180;
 // ---------- materials ----------
 const grad = (() => { const d = new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 const toon = (opts) => new THREE.MeshToonMaterial({ gradientMap: grad, ...opts });
-const NOHUM = new URLSearchParams(location.search).get('nohum') === '1';
+const NOHUM = new URLSearchParams(location.search).get('nohum') === '1', NOBIRD = new URLSearchParams(location.search).get('nobird') === '1';
 let __softN = 0;
 const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => {
   const n = ++__softN, t = P.tex(new URLSearchParams(location.search).get('soft') === '0' ? c : P.soften(c, n), rx_, ry_);
@@ -244,18 +244,20 @@ function tree(g, x, z, h = 5, mat = SM.leaf, pine = false) {
 const doorGlow = [];
 {
   const g = grp(0);
-  plane(g, 9, 70, SM.woodF, 0, 0, -24); plane(g, 3.6, 70, texM(P.rug(22, '#d46376', '#f2d99b', '#b8475c'), 1, 12), 0, 0.02, -24);
-  bx(g, 0.4, 6.5, 70, SM.wall, -3.4, 3.25, -24, false); bx(g, 0.4, 6.5, 70, SM.wall, 3.4, 3.25, -24, false);
+  // loop14 rematch: white corridor like the reference (white plaster walls, white doors/frames, pale tile floor, deeper pink carpet with gold trim)
+  const wallWhite = texM(P.plaster(18, 28), 1, 6, '#f6f7fb'), doorCool = C('#e2e8ff');
+  plane(g, 9, 70, texM(P.tiles(51), 3, 24), 0, 0, -24); plane(g, 3.6, 70, texM(P.rug(22, '#c4506f', '#e9d38c', '#a83e5c'), 1, 12), 0, 0.02, -24);
+  bx(g, 0.4, 6.5, 70, wallWhite, -3.4, 3.25, -24, false); bx(g, 0.4, 6.5, 70, wallWhite, 3.4, 3.25, -24, false);
   bx(g, 7.2, 0.4, 70, SM.ceil, 0, 6.5, -24, false);
   bx(g, 7.2, 6.5, 0.4, SM.glow, 0, 3.25, -34, false);
   for (let i = 0; i < 13; i++) {
     const z = -1.8 - i * 3.6;
     bx(g, 7.2, 0.35, 0.45, SM.beamW, 0, 6.1, z, false);
     for (const s of [-1, 1]) {
-      bx(g, 0.18, 4.4, 2.25, SM.doorFrame, s * 3.15, 2.2, z, false);
-      bx(g, 0.14, 4.1, 1.95, SM.doorW, s * 3.08, 2.05, z, false);
-      bx(g, 0.1, 1.5, 1.35, C('#e6dcc4'), s * 3.0, 2.9, z, false);
-      bx(g, 0.1, 1.1, 1.35, C('#e6dcc4'), s * 3.0, 1.1, z, false);
+      bx(g, 0.18, 4.4, 2.25, C('#e6e3e4'), s * 3.15, 2.2, z, false);
+      bx(g, 0.14, 4.1, 1.95, doorCool, s * 3.08, 2.05, z, false);
+      bx(g, 0.1, 1.5, 1.35, C('#e4e7f2'), s * 3.0, 2.9, z, false);
+      bx(g, 0.1, 1.1, 1.35, C('#e4e7f2'), s * 3.0, 1.1, z, false);
       add(new THREE.SphereGeometry(0.09, 10, 8), SM.gold, s * 2.95, 2.0, z + 0.72, g, { cast: false });
       const plq = add(new THREE.PlaneGeometry(0.74, 0.74), clampTex(P.doorPlaque(i + (s > 0 ? 3 : 0))), s * 2.97, 3.55, z, g, { cast: false });
       plq.rotation.y = s < 0 ? Math.PI / 2 : -Math.PI / 2; plq.userData.ndSkip = true;
@@ -571,7 +573,7 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const W_ = worldAt(f); worldState(W_, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
-  drawActors([...actorsAt(f, T), ...fxAt(f, T)].filter((a) => !(NOHUM && /^(layan|mother|father|sister)/.test(a.key))), camera);   // ?nohum=1 = QA only: hide humans to measure their rendered bbox
+  drawActors([...actorsAt(f, T), ...fxAt(f, T)].filter((a) => !((NOHUM && /^(layan|mother|father|sister)/.test(a.key)) || (NOBIRD && /^(bird|gflock)/.test(a.key)))), camera);   // QA only: ?nohum=1 / ?nobird=1 hide humans / birds so the diff gives their rendered bbox
   helmetState(W_.helmet);
   sky.position.copy(camera.position);
   for (const c of clouds) { c.visible = (S.id !== 'winter'); c.quaternion.copy(camera.quaternion); }

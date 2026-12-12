@@ -281,3 +281,15 @@ export function soften(c, seed = 1, amt = 1) {
   }
   return o;
 }
+
+// loop14 rematch: white tile floor (reference corridor floor = pale tiles beside the pink carpet)
+export function tiles(seed = 51, hex = '#ece8e4', grout = '#cbc5c0') {
+  const [c, g] = cv(512, 512), r = rng(seed), n = 4, w = 512 / n;
+  g.fillStyle = grout; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const sh = (r() - 0.5) * 10;
+    g.fillStyle = hex; g.fillRect(x * w + 3, y * w + 3, w - 6, w - 6);
+    g.fillStyle = sh > 0 ? `rgba(255,255,255,${sh / 70})` : `rgba(90,80,100,${-sh / 90})`; g.fillRect(x * w + 3, y * w + 3, w - 6, w - 6);
+  }
+  return c;
+}

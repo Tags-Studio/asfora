@@ -245,8 +245,8 @@ const doorGlow = [];
 {
   const g = grp(0);
   // loop14 rematch: white corridor like the reference (white plaster walls, white doors/frames, pale tile floor, deeper pink carpet with gold trim)
-  const wallWhite = texM(P.plaster(18, 28), 1, 6, '#f6f7fb'), doorCool = C('#e2e8ff');
-  plane(g, 9, 70, texM(P.tiles(51), 3, 24), 0, 0, -24); plane(g, 3.6, 70, texM(P.rug(22, '#c4506f', '#e9d38c', '#a83e5c'), 1, 12), 0, 0.02, -24);
+  const wallWhite = C('#f0f0f6'), doorCool = C('#e2e8ff');
+  plane(g, 9, 70, C('#eceaec'), 0, 0, -24); plane(g, 3.6, 70, texM(P.rug(22, '#c4506f', '#e9d38c', '#a83e5c'), 1, 12), 0, 0.02, -24);
   bx(g, 0.4, 6.5, 70, wallWhite, -3.4, 3.25, -24, false); bx(g, 0.4, 6.5, 70, wallWhite, 3.4, 3.25, -24, false);
   bx(g, 7.2, 0.4, 70, SM.ceil, 0, 6.5, -24, false);
   bx(g, 7.2, 6.5, 0.4, SM.glow, 0, 3.25, -34, false);

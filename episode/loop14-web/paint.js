@@ -249,3 +249,35 @@ export function doorPlaque(idx = 0) {
   g.fillStyle = '#5c2624'; g.beginPath(); g.arc(64, 74, 4, 0, 7); g.fill();
   return c;
 }
+// ================= loop14: painterly softening of tiling world textures =================
+// Applied only to tiling surfaces (texM in main.js), never to signs/newspaper/photo/plaques.
+// 1) seamless 1-px blur (3x3 wrapped copies) kills the razor-sharp code edges (mortar, plank cuts, stripes)
+// 2) seamless low-frequency tonal wash (large warm/cool blotches) breaks the mechanical tile rhythm
+// 3) a few wide soft dry-brush dabs give painted unevenness. Deterministic per seed.
+export function soften(c, seed = 1, amt = 1) {
+  const w = c.width, h = c.height, [o, g] = cv(w, h), r = rng(seed * 7919 + w);
+  // heavy blur first (painted-wash base), then a lighter blur on top at 45% so structure survives but mortar / plank cuts lose their razor edge
+  for (const [bl, al] of [[6.0, 1], [1.4, 0.45]]) {
+    g.filter = `blur(${(bl * amt).toFixed(2)}px)`; g.globalAlpha = al;
+    for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) g.drawImage(c, dx, dy);
+  }
+  g.filter = 'none'; g.globalAlpha = 1;
+  const blot = (x, y, rad, col, a) => {
+    for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) {
+      const X = x + dx, Y = y + dy; if (X + rad < 0 || X - rad > w || Y + rad < 0 || Y - rad > h) continue;
+      const gr = g.createRadialGradient(X, Y, 0, X, Y, rad); gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`);
+      g.fillStyle = gr; g.fillRect(X - rad, Y - rad, rad * 2, rad * 2);
+    }
+  };
+  const m = Math.max(w, h);
+  for (let i = 0; i < 12; i++) blot(r() * w, r() * h, m * (0.22 + r() * 0.3), i % 2 ? '255,236,206' : '88,70,120', (0.045 + r() * 0.05) * amt);
+  g.globalCompositeOperation = 'multiply';
+  for (let i = 0; i < 9; i++) blot(r() * w, r() * h, m * (0.16 + r() * 0.26), i % 3 ? '214,198,226' : '236,214,186', (0.05 + r() * 0.06) * amt);
+  g.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < Math.round(26 * amt); i++) {
+    const x = r() * w, y = r() * h, len = m * (0.08 + r() * 0.16), ang = r() * Math.PI;
+    g.strokeStyle = i % 2 ? 'rgba(255,248,232,0.045)' : 'rgba(70,50,80,0.04)'; g.lineWidth = 6 + r() * 16; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); g.stroke();
+  }
+  return o;
+}

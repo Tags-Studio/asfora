@@ -2,9 +2,16 @@
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
-title Sparrow Loop13 Render
+rem --- Which episode web folder to render (episode\<EP>-web). RENDER.bat = loop14 (hybrid cast); RENDER-loop13.bat = loop13. ---
+if not defined EP set "EP=loop14"
+set "WEB=%~dp0..\%EP%-web"
+set "AUDIO=%~dp0..\mix.mp3"
+set "CAPS=%~dp0..\captions.ass"
+if not exist "%WEB%\index.html" goto :no_web
+if not exist "%AUDIO%" goto :no_audio
+title Sparrow %EP% Render
 echo ============================================
-echo  Sparrow Loop13 Render
+echo  Sparrow %EP% Render
 echo  480x854 (480p) / 30fps full render
 echo ============================================
 echo.
@@ -27,7 +34,7 @@ echo   1. Press Win+R, type sysdm.cpl and press Enter.
 echo   2. Advanced tab, then Environment Variables.
 echo   3. Under User variables select Path, then Edit, then New.
 echo   4. Paste the folder containing node.exe, e.g. C:\Program Files\nodejs
-echo   5. Click OK, close this window and run RENDER.bat again.
+echo   5. Click OK, close this window and run this file again.
 echo Or install Node.js LTS from https://nodejs.org/
 echo ^(keep the "Add to PATH" option checked during setup^).
 pause
@@ -43,13 +50,13 @@ where ffmpeg >nul 2>nul
 if not errorlevel 1 goto :ffmpeg_ok
 echo [ERROR] ffmpeg was not found in PATH or in common install folders.
 echo Easiest fix: put ffmpeg.exe ^(and ffprobe.exe^) in this same folder
-echo as RENDER.bat, then run RENDER.bat again.
+echo as this file, then run this file again.
 echo Or add the ffmpeg bin folder to PATH manually:
 echo   1. Press Win+R, type sysdm.cpl and press Enter.
 echo   2. Advanced tab, then Environment Variables.
 echo   3. Under User variables select Path, then Edit, then New.
 echo   4. Paste the bin folder containing ffmpeg.exe, e.g. C:\ffmpeg\bin
-echo   5. Click OK, close this window and run RENDER.bat again.
+echo   5. Click OK, close this window and run this file again.
 echo Download ffmpeg from: https://www.gyan.dev/ffmpeg/builds/
 echo ^(ffmpeg-release-essentials.zip^)
 pause
@@ -80,6 +87,7 @@ if not defined CHROME (
   exit /b 1
 )
 echo Chromium: %CHROME%
+echo Episode: %WEB%
 echo.
 echo [3/5] Smoke test with pixel check (d3d11 first, swiftshader fallback)...
 set "W=480"
@@ -119,26 +127,35 @@ set /a COUNT=0
 for %%f in (frames\f*.jpg) do set /a COUNT+=1
 echo Frames rendered: %COUNT% / 5310
 if not "%COUNT%"=="5310" (
-  echo [ERROR] Frame count is not 5310. Run RENDER.bat again to resume missing frames.
+  echo [ERROR] Frame count is not 5310. Run this file again to resume missing frames.
   pause
   exit /b 1
 )
 echo.
-echo [5/5] Encoding film-loop13-480p.mp4 (captions + audio -14 LUFS + faststart)...
-ffmpeg -y -framerate 30 -i frames/f%%04d.jpg -i mix.mp3 -vf "ass=captions.ass:fontsdir=." -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 44100 -ac 2 -af "loudnorm=I=-14:TP=-1:LRA=11" -shortest -movflags +faststart film-loop13-480p.mp4
+echo [5/5] Encoding film-%EP%-480p.mp4 (captions + audio -14 LUFS + faststart)...
+ffmpeg -y -framerate 30 -i frames/f%%04d.jpg -i "%AUDIO%" -vf "scale=480:854:flags=lanczos,ass='../captions.ass':fontsdir='fonts'" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 44100 -ac 2 -af "loudnorm=I=-14:TP=-1:LRA=11" -shortest -movflags +faststart film-%EP%-480p.mp4
 if errorlevel 1 goto :fail
-ffmpeg -y -v error -i film-loop13-480p.mp4 -vf "fps=1/6,scale=160:284,tile=6x5" -frames:v 1 film-loop13-480p-contact.jpg
-ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 film-loop13-480p.mp4
+ffmpeg -y -v error -i film-%EP%-480p.mp4 -vf "fps=1/6,scale=160:284,tile=6x5" -frames:v 1 film-%EP%-480p-contact.jpg
+ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 film-%EP%-480p.mp4
 echo.
 echo ============================================
-echo  DONE: film-loop13-480p.mp4 + film-loop13-480p-contact.jpg
+echo  DONE: film-%EP%-480p.mp4 + film-%EP%-480p-contact.jpg
 echo  in this folder: %CD%
 echo ============================================
 pause
 exit /b 0
+:no_web
+echo [ERROR] Episode folder not found: %WEB%
+echo Run this file from its place inside the repo: episode\render-local-480p
+pause
+exit /b 1
+:no_audio
+echo [ERROR] mix.mp3 not found: %AUDIO%
+pause
+exit /b 1
 :fail
 echo.
-echo [ERROR] A step failed. Read the message above, fix it, and run RENDER.bat again.
+echo [ERROR] A step failed. Read the message above, fix it, and run this file again.
 echo Rendered frames are kept, so rerunning resumes instead of starting over.
 pause
 exit /b 1

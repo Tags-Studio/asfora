@@ -1,5 +1,20 @@
 # Cartoon 3D Short
 
+## Map of this skill (start here)
+
+| I want to… | go to |
+|---|---|
+| understand what the upstream system is and what it can do | `Know what this system is` |
+| build a new episode like the approved sparrow one | `Start at the approved quality baseline` → `references/approved-quality-baseline.md` |
+| match a stickman-family reference (big round heads, egg bodies, thin legs) | `Choose the cast layer` → `references/hybrid-cast.md` + `templates/hybrid-cast.js` |
+| keep the upstream locked look (light/ink/lens/camera values) | `Hold the locked look` → `references/look-values.md` |
+| run the multi-agent / external-model look-match loop | `Run the look-match loop` |
+| QA stills and final renders | `Check the final render` + `scripts/` (hero bbox, background softness) |
+| avoid known failures | `Know the traps` |
+
+Files: `references/` (baseline, hybrid-cast spec, look values, measured reports) · `templates/` (hybrid cast kit, cast compare page) · `scripts/` (still-set.sh, measure-hero.py, bg-softness.py, cards-bbox.mjs, moments.sparrow.json). Reference episode code: `episode/loop14-web/` (hybrid) and `episode/loop13-web/` (rich).
+
+
 ## Know what this system is
 
 - Treat mromidev/claude-animated-shorts (MIT, created 2026-11-01, 2 commits, ~1.3k stars in its first three days) as a complete production system for one format: a 55-70 s vertical story short, 2D flat cartoon characters acting inside a colourful painted 3D world, rendered with three.js inside Remotion on a local machine, with no AI video generator, no AI images and no stock assets.
@@ -22,7 +37,7 @@
 
 - Build the world from the template files without redesigning the look: `lights.ts` holds the day/golden `LIGHTS` presets and `LOOK` sky/river/cloud palettes with the sun camera-relative and frozen per shot; `shade.ts` holds two-tone shading and `untone()`; `build.ts` builds the town from recoloured Kenney CC0 kit props with sight-line culling of anything blocking a camera; `paint.ts` paints HD Canvas2D textures with the seams painted in as dark tints; `world.ts` runs the sky shader, fog equal to the horizon colour, the river and per-frame posing.
 
-- Build the characters from `toon.ts` (a Canvas2D `Pen` drawing API on a 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, a 14-expression face library), `cast.ts` (camera-facing billboards, crowds, effect cards, blinks, walk cycles, all billboards on the `NOINK` layer so the world ink pass never outlines them) and `cardshade.ts` (cards lit by the scene light, never emissive, so characters sit in the scene instead of pasted on it).
+- (Upstream template; for stickman-family references use the hybrid cast kit `templates/hybrid-cast.js` instead of the bean-head defaults below.) Build the characters from `toon.ts` (a Canvas2D `Pen` drawing API on a 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, a 14-expression face library), `cast.ts` (camera-facing billboards, crowds, effect cards, blinks, walk cycles, all billboards on the `NOINK` layer so the world ink pass never outlines them) and `cardshade.ts` (cards lit by the scene light, never emissive, so characters sit in the scene instead of pasted on it).
 
 - Keep the post chain in `Bridge.tsx` in its locked order — ink, then lens pre-pass, then lens main pass, then bloom, then NEUTRAL tone mapping, then grade, with MSAA 4 — and scale every pixel parameter with output height / 1920, because ink merged into the same effect pass as depth of field gets overwritten and the ink must stay its own pass before the blur.
 
@@ -30,7 +45,7 @@
 
 - Follow the repo's house mix and delivery rules unless the user overrides them: no captions or labels in the video, English only, one steady voice tone, music +3 dB and SFX -6 dB relative to the unchanged voice, and a final 2K vertical export at 1440x2560 (`--scale 1.3333`, h264, crf 16), muxing the mix in with `-map 0:v:0 -map 1:a:0` because Remotion writes a silent audio track.
 
-- Treat the synthesized-sound doctrine as the one part that does not transfer automatically: this pipeline synthesizes its music and effects in code, so where the user's real-recordings-only sound rule applies, keep this pipeline's event table, timing and ducking structure but source and build the sound with [Real Sound](../real_sound/SKILL.md) instead.
+- Treat the synthesized-sound doctrine as the one part that does not transfer automatically: this pipeline synthesizes its music and effects in code, so where the user's real-recordings-only sound rule applies, keep this pipeline's event table, timing and ducking structure but source and build the sound from real licensed recordings instead (not part of this repo).
 
 ## Hold the locked look
 
@@ -62,6 +77,16 @@
 
 - Render finals native 1080x1920/30 on Kaggle (never a 720 step-2 upscale presented as final; verify new dataset versions by fresh download, kernel-metadata id matching the assigned slug), encode frame sequences with no step gaps (a plain `f%04d` pattern over step-2 frames silently yields a single-frame film — verify duration/frame count), licensed real sound where the user's rule applies, stereo 44.1/48 kHz ≈ −14 LUFS, captions per the user's per-episode call, `-movflags +faststart`, ffprobe/full-decode/loudness verification, immediate pull to Google Drive anyone-with-the-link (reader). Pass the baseline reference's pre-render acceptance checklist before pushing.
 
+## Choose the cast layer: hybrid (default) or rich
+
+- Read the reference's *drawing family* before choosing: if its characters are evolved stickmen — big wide round head, plump egg torso, thin stick limbs, heavy ink, flat clothes, curly hair as a true-volume mass — use the **hybrid cast** (`drawHumanHybrid`, URL switch `?cast=hybrid`, default since loop14); if they are polished-cartoon with volumetric faces use the rich cast (`?cast=rich`). The hybrid layer is the merge of this skill with [Stickman Video Director](../stickman_video_director/SKILL.md): stickman characters over the painted 3D world, which is how the proven competitor video is built.
+
+- Draw hybrid characters to measured proportions, not by eye: face ellipse width/height ≈ 1.3-1.45, hair mass ≈ 55% of figure height wide, egg torso ≈ 26% wide × 28% tall, legs ≈ 29% tall and ≈ 3% wide, head outline ≈ 1% of figure height, curls small (radius ≈ 0.18 head width, three overlapping rings) — the full table, drawing rules, group-shot rules and gates are in [references/hybrid-cast.md](references/hybrid-cast.md).
+
+- Keep the swap free: same `drawHuman(who, opts)` contract, same 600x1000 card with soles at y=968, so hero fill, cameras, timings, captions and audio do not change; verify with `scripts/still-set.sh` + `scripts/measure-hero.py` (rendered bbox from a humans-hidden diff) before and after.
+
+- Soften tiling world textures with `paint.js: soften` through `texM` (blur + low-frequency wash + per-surface tile phase), never on signs, newspaper or photos; measure with `scripts/bg-softness.py` and name the remaining gap to the reference honestly.
+
 ## Run the look-match loop
 
 - Measure the reference before touching the look: one analysis agent per topic (motion, depth, textures, characters, lighting, outlines, grade), each writing numbers, not adjectives, to `references/reports/<topic>.md` from a shared context brief, and treat those reports as the source of truth for every later agent; the seven bridge reports' key figures are distilled in [references/measured-reports.md](references/measured-reports.md).
@@ -91,19 +116,3 @@
 - Keep scratch files out of `out/` as `.ts` (they break `tsc`; name them `.txt`), write Windows temp paths in JS strings with forward slashes (`"D:/remotion-tmp"`, never `"D:\remotion-tmp"` where `\r` becomes a carriage return), and ask sub-agents for a short final message and save their reports yourself because sub-agents in that harness could not write report files.
 
 - Treat the proof base honestly: the upstream system is proven on exactly one finished short, the repo is two commits old, and the reference reports' scripts and data folders were not shipped (the reports are documents, not runnable measurement code), so a new topic, cast or setting is unproven until it passes the same stills, verifier and QA gates. Locally, the kit additionally carried one full Arabic story episode through 13 measured improvement rounds to user-approved quality (2026-12-11); that episode's generalized gates are the approved baseline above, but its story-specific staging does not prove a new episode — each new cast/setting still passes the baseline checklist on its own stills.
-
-## Available connectors
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
-
-## Alternatives for better results
-
-- Use [Story Video Studio](../story_video_studio/SKILL.md) instead when the episode is a second-person survival thriller ("Imagine you…", day/clock HUD, rule stickers that pay off, a twist that breaks one rule, a binary-choice ending): it shares this skill's skeleton — flat 2D characters on camera-facing planes inside real three.js sets, word-timed captions and sound, blind scoring — but its stickmen, sets and story engine are built for serial suspense, not for a narrated historical anecdote with a painted-town look.
-
-- Use [Claude Animation Base](../claude_animation_base/SKILL.md) instead when the film should be fully hand-painted 2D with no 3D at all: p5.brush watercolour and ink with deliberate line boil, a character acting through drawn views and 31 emotions, storyboarding and contact-sheet review before export; it is the better tool for lyrical, painterly or music-led pieces, and the worse one for camera moves through a real 3D space.
-
-- Use [What If Explainer](../what-if-explainer/SKILL.md) instead when the video is a "what if / how does it work" explainer in the Jeremy Bearimy genre rather than a story: it owns the transcript-locked beat sheets, explainer casting and the tested Remotion component library (character rig, x-ray flow, split-screen, gauges, cause chains) for mechanism-first narration.
-
-- Use [Video Shotcraft](../video_shotcraft/SKILL.md) instead when the piece is a cinematic product promo or needs shot-recipe-driven camera work in Remotion — validated shot cards, 2.5D camera moves, beat-synced cuts — rather than a cartoon world with acting characters.

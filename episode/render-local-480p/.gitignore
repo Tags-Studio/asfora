@@ -1,0 +1,5 @@
+node_modules/
+frames/
+smoke-*/
+film-*.mp4
+film-*-contact.jpg

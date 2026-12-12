@@ -3,7 +3,7 @@ import * as T from './toon.js';
 import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
 
-const W = +(new URLSearchParams(location.search).get('w')||1080), H = Math.round(W*16/9);
+const W = +(new URLSearchParams(location.search).get('w')||1080), H = Math.round(W*16/9/2)*2;   // even height (480 -> 854): h264/yuv420p cannot encode odd heights; 1080 -> 1920 unchanged
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
@@ -18,7 +18,13 @@ const rx = (a) => a * Math.PI / 180;
 // ---------- materials ----------
 const grad = (() => { const d = new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 const toon = (opts) => new THREE.MeshToonMaterial({ gradientMap: grad, ...opts });
-const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => toon({ map: P.tex(c, rx_, ry_), color });
+const NOHUM = new URLSearchParams(location.search).get('nohum') === '1';
+let __softN = 0;
+const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => {
+  const n = ++__softN, t = P.tex(new URLSearchParams(location.search).get('soft') === '0' ? c : P.soften(c, n), rx_, ry_);
+  t.offset.set(((n * 0.6180339) % 1), ((n * 0.3819660) % 1));   // different tile phase per surface: no shared seams/rhythm
+  return toon({ map: t, color });
+};
 const M = {
   plank: texM(P.planks(1), 1, 6), beam: texM(P.beam(2), 1, 2), beamDark: texM(P.beam(3, [28, 36, 30]), 1, 2),
   rot: texM(P.rotten(4), 1, 1), rotB: texM(P.rotten(14), 1, 1),
@@ -565,7 +571,7 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const W_ = worldAt(f); worldState(W_, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
-  drawActors([...actorsAt(f, T), ...fxAt(f, T)], camera);
+  drawActors([...actorsAt(f, T), ...fxAt(f, T)].filter((a) => !(NOHUM && /^(layan|mother|father|sister)/.test(a.key))), camera);   // ?nohum=1 = QA only: hide humans to measure their rendered bbox
   helmetState(W_.helmet);
   sky.position.copy(camera.position);
   for (const c of clouds) { c.visible = (S.id !== 'winter'); c.quaternion.copy(camera.quaternion); }

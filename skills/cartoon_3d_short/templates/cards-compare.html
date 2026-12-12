@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#f3f1ef">
+<canvas id="c" width="1800" height="1200"></canvas>
+<script type="module">
+// Cast compare sheet + alpha bbox of every card. Put next to story.js (exports drawHumanRich + drawHumanHybrid) and toon.js.
+// Row 1 = rich cast, row 2 = hybrid cast. window.bbox = {name: {x0,x1,y0,y1,h,w}} in 600x1000 card px.
+import * as T from './toon.js';
+import { drawHumanHybrid, drawHumanRich } from './story.js';
+const c=document.getElementById('c'), g=c.getContext('2d');
+const cast=[['layan',{expr:'happy',happy:true,L:'wave',R:'hang',wv:1}],['mother',{expr:'smile',L:'belly',R:'belly'}],['father',{expr:'happy',L:'hang',R:'hang'}],['father',{expr:'happy',elderly:true,L:'hang',R:'hang'}],['sister',{expr:'happy',happy:true}]];
+window.bbox={};
+const off=document.createElement('canvas'); off.width=600; off.height=1000; const og=off.getContext('2d');
+[['rich',drawHumanRich],['hybrid',drawHumanHybrid]].forEach(([name,fn],row)=>cast.forEach(([who,o],i)=>{
+  og.clearRect(0,0,600,1000); fn(who,o)(new T.Pen(og));
+  const d=og.getImageData(0,0,600,1000).data; let x0=600,x1=0,y0=1000,y1=0;
+  for(let y=0;y<1000;y++)for(let x=0;x<600;x++) if(d[(y*600+x)*4+3]>20){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+  window.bbox[name+':'+who+(o.elderly?'-elder':'')]={x0,x1,y0,y1,h:y1-y0,w:x1-x0};
+  g.fillStyle='#efe9df'; g.fillRect(i*360,row*600,360,600); g.drawImage(off,0,0,600,1000,i*360,row*600,360,600);
+  g.fillStyle='#232026'; g.font='bold 20px sans-serif'; g.fillText(name+' '+who+(o.elderly?' (elder)':''),i*360+10,row*600+26);
+}));
+window.ready=true;
+</script></body>

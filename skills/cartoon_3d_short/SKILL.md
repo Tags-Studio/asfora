@@ -45,7 +45,7 @@ Files: `references/` (baseline, hybrid-cast spec, look values, measured reports)
 
 - Follow the repo's house mix and delivery rules unless the user overrides them: no captions or labels in the video, English only, one steady voice tone, music +3 dB and SFX -6 dB relative to the unchanged voice, and a final 2K vertical export at 1440x2560 (`--scale 1.3333`, h264, crf 16), muxing the mix in with `-map 0:v:0 -map 1:a:0` because Remotion writes a silent audio track.
 
-- Treat the synthesized-sound doctrine as the one part that does not transfer automatically: this pipeline synthesizes its music and effects in code, so where the user's real-recordings-only sound rule applies, keep this pipeline's event table, timing and ducking structure but source and build the sound with [Real Sound](../real_sound/SKILL.md) instead.
+- Treat the synthesized-sound doctrine as the one part that does not transfer automatically: this pipeline synthesizes its music and effects in code, so where the user's real-recordings-only sound rule applies, keep this pipeline's event table, timing and ducking structure but source and build the sound from real licensed recordings instead (not part of this repo).
 
 ## Hold the locked look
 
@@ -116,19 +116,3 @@ Files: `references/` (baseline, hybrid-cast spec, look values, measured reports)
 - Keep scratch files out of `out/` as `.ts` (they break `tsc`; name them `.txt`), write Windows temp paths in JS strings with forward slashes (`"D:/remotion-tmp"`, never `"D:\remotion-tmp"` where `\r` becomes a carriage return), and ask sub-agents for a short final message and save their reports yourself because sub-agents in that harness could not write report files.
 
 - Treat the proof base honestly: the upstream system is proven on exactly one finished short, the repo is two commits old, and the reference reports' scripts and data folders were not shipped (the reports are documents, not runnable measurement code), so a new topic, cast or setting is unproven until it passes the same stills, verifier and QA gates. Locally, the kit additionally carried one full Arabic story episode through 13 measured improvement rounds to user-approved quality (2026-12-11); that episode's generalized gates are the approved baseline above, but its story-specific staging does not prove a new episode — each new cast/setting still passes the baseline checklist on its own stills.
-
-## Available connectors
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
-
-## Alternatives for better results
-
-- Use [Story Video Studio](../story_video_studio/SKILL.md) instead when the episode is a second-person survival thriller ("Imagine you…", day/clock HUD, rule stickers that pay off, a twist that breaks one rule, a binary-choice ending): it shares this skill's skeleton — flat 2D characters on camera-facing planes inside real three.js sets, word-timed captions and sound, blind scoring — but its stickmen, sets and story engine are built for serial suspense, not for a narrated historical anecdote with a painted-town look.
-
-- Use [Claude Animation Base](../claude_animation_base/SKILL.md) instead when the film should be fully hand-painted 2D with no 3D at all: p5.brush watercolour and ink with deliberate line boil, a character acting through drawn views and 31 emotions, storyboarding and contact-sheet review before export; it is the better tool for lyrical, painterly or music-led pieces, and the worse one for camera moves through a real 3D space.
-
-- Use [What If Explainer](../what-if-explainer/SKILL.md) instead when the video is a "what if / how does it work" explainer in the Jeremy Bearimy genre rather than a story: it owns the transcript-locked beat sheets, explainer casting and the tested Remotion component library (character rig, x-ray flow, split-screen, gauges, cause chains) for mechanism-first narration.
-
-- Use [Video Shotcraft](../video_shotcraft/SKILL.md) instead when the piece is a cinematic product promo or needs shot-recipe-driven camera work in Remotion — validated shot cards, 2.5D camera moves, beat-synced cuts — rather than a cartoon world with acting characters.

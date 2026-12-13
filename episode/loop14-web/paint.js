@@ -293,3 +293,12 @@ export function tiles(seed = 51, hex = '#ece8e4', grout = '#cbc5c0') {
   }
   return c;
 }
+
+// loop14: flat world. Pull a surface texture toward its mean colour (k=1 -> plain colour); the faint remainder keeps brick/plank/panel lines.
+export function flatten(c, k = 0.72) {
+  const w = c.width, h = c.height, m = document.createElement('canvas'); m.width = m.height = 1;
+  const mg = m.getContext('2d'); mg.drawImage(c, 0, 0, w, h, 0, 0, 1, 1);
+  const d = mg.getImageData(0, 0, 1, 1).data, o = document.createElement('canvas'); o.width = w; o.height = h;
+  const g = o.getContext('2d'); g.fillStyle = `rgb(${d[0]},${d[1]},${d[2]})`; g.fillRect(0, 0, w, h);
+  g.globalAlpha = 1 - k; g.drawImage(c, 0, 0); return o;
+}

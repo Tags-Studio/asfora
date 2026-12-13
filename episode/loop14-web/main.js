@@ -21,7 +21,7 @@ const toon = (opts) => new THREE.MeshToonMaterial({ gradientMap: grad, ...opts }
 const NOHUM = new URLSearchParams(location.search).get('nohum') === '1', NOBIRD = new URLSearchParams(location.search).get('nobird') === '1';
 let __softN = 0;
 const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => {
-  const n = ++__softN, t = P.tex(new URLSearchParams(location.search).get('soft') === '0' ? c : P.soften(c, n), rx_, ry_);
+  const qs = new URLSearchParams(location.search), n = ++__softN, t = P.tex(qs.get('soft') === '0' ? c : (qs.get('flat') === '0' ? P.soften(c, n) : P.flatten(P.soften(c, n), +(qs.get('flat') || 0.72))), rx_, ry_);
   t.offset.set(((n * 0.6180339) % 1), ((n * 0.3819660) % 1));   // different tile phase per surface: no shared seams/rhythm
   return toon({ map: t, color });
 };
